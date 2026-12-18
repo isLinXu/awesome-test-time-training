@@ -1,0 +1,333 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Awesome Test-Time Training — 抓取与跟踪配置
+#
+# 所有自动化行为都由这个文件驱动，改这里不需要改代码。
+# · 新增赛道 = 复制一个 category 块（记得在 docs/ 下建同名文档）
+# · 调宽/收窄 = 改 arxiv_queries 与 keywords
+# · 屏蔽噪声 = 加到 negative
+# ─────────────────────────────────────────────────────────────────────────────
+
+meta:
+  repo: "isLinXu/awesome-test-time-training"
+  title: "Awesome Test-Time Training"
+  lookback_days: 45
+  arxiv_max_per_query: 80
+  min_score: 3.0
+  max_rows_per_doc: 1000
+  filters:
+    require_strong: true
+    modality_anchors:
+      - "test-time training"
+      - "test time training"
+      - "test-time adaptation"
+      - "test time adaptation"
+      - "test-time reinforcement learning"
+      - "test-time learning"
+      - "test time learning"
+      - "test-time memorization"
+      - "memorize at test time"
+      - "learn at test time"
+      - "discover at test time"
+      - "fast weights"
+      - "fast weight"
+      - "self-adapting"
+      - "ttt-linear"
+      - "ttt-mlp"
+      - "ttt-e2e"
+      - "ttt3r"
+      - "ttrl"
+      - "titans"
+      - "entropy minimization"
+      - "online adaptation"
+      - "in-context gradient descent"
+  github_min_stars: 30
+  github_max_per_query: 30
+  github_history_keep: 90
+  github_blocklist:
+    - "huggingface/transformers"     # 通用大模型框架，覆盖面过宽
+    - "vllm-project/vllm"            # 通用推理引擎，非 TTT 专属
+
+# 打分权重：命中 strong / medium / weak 关键词时累加
+weights:
+  strong: {title: 6.0, abstract: 3.0}
+  medium: {title: 3.0, abstract: 1.5}
+  weak:   {title: 1.0, abstract: 0.5}
+
+# 命中即丢弃：过滤掉非机器学习或与 TTT 主线无关的噪声
+negative:
+  - "time-to-treatment"
+  - "time to treatment"
+  - "table tennis"
+  - "tic-tac-toe"
+  - "tic tac toe"
+  - "total thyroidectomy"
+  - "transit timing"
+  - "thermal treatment"
+  - "wireless channel estimation"
+  - "power grid dispatch"
+  - "stock price prediction"
+
+categories:
+  # ── 1. TTT 序列建模与快权重 ────────────────────────────────────────────────
+  - id: ttt-sequence
+    name: "TTT Sequence Modeling & Fast Weights"
+    zh: "TTT 序列建模与快权重"
+    emoji: "🧠"
+    doc: "docs/ttt-sequence.md"
+    intro: >-
+      把隐藏状态本身变成一个神经网络模型，在推理时用梯度下降在线更新参数。
+      从 TTT-Linear / TTT-MLP、Titans、ATLAS，到 LaCT 大块更新与 TTT-E2E 端到端长上下文，
+      这条赛道正在重新定义线性复杂度序列建模。
+    arxiv_queries:
+      - 'all:"test-time training" AND (all:sequence OR all:"long context" OR all:rnn OR all:"hidden state" OR all:"fast weight")'
+      - 'all:"learning to (learn at test time)" OR all:"ttt-linear" OR all:"ttt-mlp" OR all:"ttt-e2e"'
+      - 'all:"memorize at test time" OR all:"test-time memorization" OR all:"neural long-term memory"'
+      - 'all:"large-chunk test-time training" OR all:"test-time training done right" OR all:"in-place ttt"'
+      - 'all:"fast weight programmer" OR (all:"fast weights" AND (all:transformer OR all:"linear attention" OR all:memory))'
+    github_queries:
+      - '"test-time training" in:name,description,topics'
+      - 'ttt-lm in:name,description,topics'
+      - '"titans" memory in:name,description,topics'
+      - '"fast weights" transformer in:name,description,topics'
+    classics:
+      - {id: "2407.04620", expect: "expressive hidden states", note: "TTT-Linear / TTT-MLP：把 RNN 隐藏状态变成神经网络，开启现代 TTT 序列建模浪潮"}
+      - {id: "2501.00663", expect: "titans", note: "Titans：用基于惊奇度（surprise）的梯度更新构建神经长期记忆，扩展至 2M+ 上下文"}
+      - {id: "2505.23735", expect: "atlas", note: "ATLAS：把上下文记忆建模为测试时最优压缩问题，突破在线记忆容量瓶颈"}
+      - {id: "2505.23884", expect: "test-time training done right", note: "LaCT：大块（Large-Chunk）测试时更新，彻底打通 GPU 硬件利用率瓶颈"}
+      - {id: "2512.23675", expect: "end-to-end test-time training", note: "TTT-E2E：用端到端长上下文测试时训练实现常数延迟与全注意力同级缩放"}
+    keywords:
+      strong:
+        - "test-time training layer"
+        - "ttt-linear"
+        - "ttt-mlp"
+        - "ttt-e2e"
+        - "end-to-end test-time training"
+        - "memorize at test time"
+        - "test-time memorization"
+        - "large-chunk test-time training"
+        - "in-place ttt"
+        - "fast weight programmer"
+        - "neural long-term memory"
+      medium:
+        - "test-time training"
+        - "fast weights"
+        - "expressive hidden states"
+        - "online gradient descent"
+        - "deltanet"
+        - "titans"
+        - "linear complexity"
+      weak:
+        - "long context"
+        - "recurrent"
+        - "state space"
+        - "memory module"
+
+  # ── 2. 大模型测试时训练与推理 ──────────────────────────────────────────────
+  - id: ttt-llm
+    name: "TTT for LLMs, Reasoning & RL"
+    zh: "大模型测试时训练与推理"
+    emoji: "💡"
+    doc: "docs/ttt-llm.md"
+    intro: >-
+      不只在推理时增加采样 token，而是在测试时直接更新 LLM 权重。
+      覆盖 ARC-AGI 抽象推理微调、测试时强化学习（TTRL）、自编辑自适应（SEAL）与开放式科学发现（TTT-Discover）。
+    arxiv_queries:
+      - 'all:"test-time training" AND (all:"language model" OR all:llm OR all:reasoning OR all:arc)'
+      - 'all:"test-time reinforcement learning" OR all:ttrl'
+      - 'all:"self-adapting language model" OR all:"discover at test time" OR all:"ttt-discover"'
+      - 'all:"test-time fine-tuning" OR all:"test-time finetuning" AND (all:llm OR all:reasoning)'
+      - 'all:"test-time learning" AND (all:"language model" OR all:reasoning OR all:agent)'
+    github_queries:
+      - '"test-time reinforcement learning" in:name,description,topics'
+      - '"test-time training" llm in:name,description,topics'
+      - 'ttrl in:name,description,topics'
+      - 'ttt-discover in:name,description,topics'
+    classics:
+      - {id: "2411.07279", expect: "surprising effectiveness", note: "MIT 团队证明：推理时做少量梯度更新，能让 LLM 在 ARC 抽象推理上大幅超越纯上下文学习"}
+      - {id: "2504.16084", expect: "test-time reinforcement learning", note: "TTRL：在无标注测试题上用多数投票构造代理奖励做 RL，开启测试时强化学习新范式"}
+      - {id: "2506.10943", expect: "self-adapting", note: "SEAL：让 LLM 自己生成自编辑数据并更新权重，实现推理时自我进化"}
+      - {id: "2601.16175", expect: "discover at test time", note: "TTT-Discover：对单个科学/数学难题做测试时强化学习，刷新多项开源 SOTA"}
+    keywords:
+      strong:
+        - "test-time reinforcement learning"
+        - "ttrl"
+        - "ttt-discover"
+        - "discover at test time"
+        - "self-adapting language"
+        - "test-time fine-tuning"
+        - "test-time finetuning"
+        - "test-time training for abstract reasoning"
+        - "test-time training for few-shot"
+        - "test-time training on nearest neighbors"
+      medium:
+        - "test-time training"
+        - "test-time learning"
+        - "test-time scaling"
+        - "self-improvement"
+        - "transductive"
+        - "arc-agi"
+        - "self-play"
+      weak:
+        - "reasoning"
+        - "large language model"
+        - "reinforcement learning"
+        - "mathematical reasoning"
+
+  # ── 3. 测试时自适应与分布偏移 ──────────────────────────────────────────────
+  - id: ttt-adaptation
+    name: "Test-Time Adaptation & Distribution Shift"
+    zh: "测试时自适应与分布偏移"
+    emoji: "🔄"
+    doc: "docs/ttt-adaptation.md"
+    intro: >-
+      TTT 思想的发源地：面对未知的分布偏移（腐蚀、域迁移、非平稳流），
+      在测试阶段利用无标注样本做自监督辅助任务（旋转预测、MAE、对比学习）或熵最小化，实时校准模型参数。
+    arxiv_queries:
+      - 'all:"test-time training" AND (all:"distribution shift" OR all:robustness OR all:"self-supervision" OR all:mae)'
+      - 'all:"test-time adaptation" AND (all:"entropy minimization" OR all:continual OR all:"domain shift")'
+      - 'all:"fully test-time adaptation" OR all:"continual test-time" OR all:"episodic test-time"'
+      - 'all:"test-time domain adaptation" OR all:"online test-time adaptation"'
+    github_queries:
+      - '"test-time adaptation" in:name,description,topics'
+      - '"test-time training" adaptation in:name,description,topics'
+      - 'continual test-time in:name,description,topics'
+    classics:
+      - {id: "1909.13231", expect: "distribution shifts", note: "TTT 开山之作（ICML 2020）：首次提出测试时用自监督辅助任务更新特征提取器"}
+      - {id: "2006.10726", expect: "entropy minimization", note: "TENT（ICLR 2021）：无需训练期辅助头，仅在测试时最小化预测熵更新 BN 参数"}
+      - {id: "2302.12400", expect: "towards stable test-time adaptation", note: "SAR（ICLR 2023）：针对真实野外混合分布偏移与小 batch，提出锐度感知可靠熵最小化"}
+      - {id: "2110.09506", expect: "memo", note: "MEMO（NeurIPS 2022）：单样本测试时增强 + 边缘熵最小化，无需 batch 依赖"}
+      - {id: "2203.13591", expect: "continual test-time", note: "CoTTA（CVPR 2022）：持续测试时域自适应，解决长时间非平稳漂移下的错误累积与遗忘"}
+      - {id: "2209.07522", expect: "masked autoencoders", note: "TTT-MAE（NeurIPS 2022）：用掩码自编码器做测试时自监督目标，极大提升视觉鲁棒性"}
+    keywords:
+      strong:
+        - "test-time adaptation"
+        - "fully test-time adaptation"
+        - "continual test-time"
+        - "test-time domain adaptation"
+        - "test-time training with self-supervision"
+        - "test-time training with masked autoencoders"
+        - "ttt++"
+        - "entropy minimization"
+      medium:
+        - "distribution shift"
+        - "out-of-distribution"
+        - "domain shift"
+        - "source-free"
+        - "online adaptation"
+        - "pseudo-labeling"
+      weak:
+        - "robustness"
+        - "corruptions"
+        - "batch normalization"
+
+  # ── 4. 视觉、视频与 3D 测试时训练 ──────────────────────────────────────────
+  - id: ttt-vision-video
+    name: "TTT for Vision, Video & 3D"
+    zh: "视觉、视频与 3D 测试时训练"
+    emoji: "🎬"
+    doc: "docs/ttt-vision-video.md"
+    intro: >-
+      把测试时训练层与快权重机制带入长视频生成、3D 重建、视觉多模态与具身机器人：
+      用在线梯度更新替代昂贵的全局时空注意力，实现分钟级连贯视频与长序列 3D 记忆。
+    arxiv_queries:
+      - 'all:"test-time training" AND (all:video OR all:3d OR all:reconstruction OR all:diffusion OR all:robot)'
+      - 'all:"one-minute video generation" OR all:ttt3r OR all:"ttt-video"'
+      - 'all:"test-time adaptation" AND (all:video OR all:"3d" OR all:"vision-language" OR all:vlm OR all:multimodal)'
+      - 'all:"test-time training" AND (all:multimodal OR all:vlm OR all:embodied OR all:policy)'
+    github_queries:
+      - 'ttt-video in:name,description,topics'
+      - 'ttt3r in:name,description,topics'
+      - '"test-time" video OR 3d in:name,description,topics'
+    classics:
+      - {id: "2504.05298", expect: "one-minute video", note: "TTT-Video：把 TTT 层嵌入视频扩散 Transformer，首次生成分钟级多镜头连贯视频"}
+      - {id: "2509.26645", expect: "ttt3r", note: "TTT3R：将 3D 重建模型的状态更新统一为测试时训练，显著缓解长序列遗忘"}
+    keywords:
+      strong:
+        - "ttt-video"
+        - "ttt3r"
+        - "one-minute video generation"
+        - "3d reconstruction as test-time training"
+        - "video generation with test-time training"
+        - "test-time training for video"
+        - "test-time training for 3d"
+        - "test-time adaptation for vision-language"
+      medium:
+        - "test-time training"
+        - "test-time adaptation"
+        - "video diffusion"
+        - "3d reconstruction"
+        - "vision-language"
+        - "embodied"
+        - "robotic"
+      weak:
+        - "video generation"
+        - "point cloud"
+        - "multimodal"
+        - "tracking"
+
+  # ── 5. 理论、元学习与系统 ──────────────────────────────────────────────────
+  - id: ttt-theory-systems
+    name: "Theory, Meta-Learning & Systems"
+    zh: "理论、元学习与系统"
+    emoji: "📐"
+    doc: "docs/ttt-theory-systems.md"
+    intro: >-
+      回答「为什么测试时梯度更新有效」以及「怎么在现代 GPU 上跑得快」：
+      串联快权重（Fast Weights）、双层元学习（MAML）、上下文梯度下降理论，以及 Triton / CUDA 高效内核实现。
+    arxiv_queries:
+      - 'all:"test-time training" AND (all:theory OR all:theoretical OR all:convergence OR all:kernel OR all:hardware OR all:survey)'
+      - 'all:"in-context" AND all:"gradient descent" AND (all:transformer OR all:theory)'
+      - 'all:"fast weights" AND (all:meta-learning OR all:memory OR all:theory)'
+      - 'all:"test-time adaptation" AND (all:survey OR all:theory OR all:theoretical)'
+    github_queries:
+      - 'flash-linear-attention in:name,description,topics'
+      - '"test-time training" kernel OR triton in:name,description,topics'
+      - 'awesome test-time in:name,description,topics'
+    classics:
+      - {id: "1610.06258", expect: "fast weights", note: "Fast Weights（NeurIPS 2016）：Hinton/Ba 提出快权重记忆，现代 TTT 层的直接思想先驱"}
+      - {id: "1703.03400", expect: "model-agnostic meta-learning", note: "MAML（ICML 2017）：双层元学习范式——学会一个适合在测试时做几步梯度更新的初始化"}
+      - {id: "2102.11174", expect: "fast weight programmers", note: "Schlag 等（ICML 2021）：证明线性注意力本质上就是快权重编程器"}
+      - {id: "2212.07677", expect: "gradient descent", note: "von Oswald 等（ICML 2023）：揭示 Transformer 的上下文学习等价于隐式梯度下降"}
+    keywords:
+      strong:
+        - "fast weights"
+        - "fast weight programmers"
+        - "model-agnostic meta-learning"
+        - "in-context by gradient descent"
+        - "bilevel optimization"
+        - "test-time training survey"
+        - "test-time adaptation survey"
+        - "ttt kernel"
+      medium:
+        - "meta-learning"
+        - "implicit gradient descent"
+        - "dual form"
+        - "hardware-efficient"
+        - "triton"
+        - "online learning"
+      weak:
+        - "theoretical analysis"
+        - "convergence"
+        - "generalization bound"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GitHub 种子仓库：长期跟踪，不受搜索排名影响。
+# 脚本会用 /repos/{full_name} 校验，失效的自动跳过并在日志里提示。
+# ─────────────────────────────────────────────────────────────────────────────
+github_seed:
+  - {full_name: "test-time-training/ttt-lm-pytorch", category: ttt-sequence}
+  - {full_name: "test-time-training/ttt-lm-jax", category: ttt-sequence}
+  - {full_name: "test-time-training/ttt-lm-kernels", category: ttt-theory-systems}
+  - {full_name: "test-time-training/ttt-video-dit", category: ttt-vision-video}
+  - {full_name: "test-time-training/discover", category: ttt-llm}
+  - {full_name: "test-time-training/mttt", category: ttt-sequence}
+  - {full_name: "lucidrains/titans-pytorch", category: ttt-sequence}
+  - {full_name: "a1600012888/LaCT", category: ttt-sequence}
+  - {full_name: "fla-org/flash-linear-attention", category: ttt-theory-systems}
+  - {full_name: "PRIME-RL/TTRL", category: ttt-llm}
+  - {full_name: "ekinakyurek/ttt", category: ttt-llm}
+  - {full_name: "Continual-Intelligence/SEAL", category: ttt-llm}
+  - {full_name: "DequanWang/tent", category: ttt-adaptation}
+  - {full_name: "yueatsprograms/ttt_cifar_release", category: ttt-adaptation}
+  - {full_name: "yossigandelsman/test_time_training_mae", category: ttt-adaptation}
+  - {full_name: "qinenergy/cotta", category: ttt-adaptation}

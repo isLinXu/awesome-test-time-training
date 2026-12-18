@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="154" viewBox="0 0 1200 154" role="img" aria-label="Awesome Test-Time Training">
+<title>Awesome Test-Time Training</title>
+<rect width="1200" height="154" fill="#FFFFFF"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', Roboto, sans-serif">
+<rect x="0.0" y="0" width="240.0" height="5" fill="#4ECDC4"/>
+<rect x="240.0" y="0" width="240.0" height="5" fill="#FF6B6B"/>
+<rect x="480.0" y="0" width="240.0" height="5" fill="#A8E6CF"/>
+<rect x="720.0" y="0" width="240.0" height="5" fill="#DDA0DD"/>
+<rect x="960.0" y="0" width="240.0" height="5" fill="#FAD7A0"/>
+<text x="48" y="62" font-size="27" font-weight="700" fill="#0F172A" letter-spacing="-0.4">测试时训练如何重塑推理与记忆</text>
+<text x="49" y="88" font-size="13" fill="#64748B">每天从 arXiv 与 GitHub 抓取 · 打分归类 · 去重排序 · 自动提交</text>
+<text x="1152" y="62" font-size="25" font-weight="700" text-anchor="end" fill="#0F172A">0k</text>
+<text x="1152" y="84" font-size="11" text-anchor="end" fill="#64748B">累计 star</text>
+<text x="1048" y="62" font-size="25" font-weight="700" text-anchor="end" fill="#0F172A">0</text>
+<text x="1048" y="84" font-size="11" text-anchor="end" fill="#64748B">个项目</text>
+<text x="944" y="62" font-size="25" font-weight="700" text-anchor="end" fill="#0F172A">780</text>
+<text x="944" y="84" font-size="11" text-anchor="end" fill="#64748B">篇论文</text>
+<rect x="48.0" y="110" width="258.9" height="24" rx="12" fill="#4ECDC4" fill-opacity="0.12"/>
+<circle cx="59.0" cy="122" r="3.2" fill="#4ECDC4"/>
+<text x="67.0" y="126.5" font-size="11" fill="#4ECDC4">🧠 TTT Sequence Modeling &amp; Fast Weights</text>
+<rect x="315.9" y="110" width="210.5" height="24" rx="12" fill="#FF6B6B" fill-opacity="0.12"/>
+<circle cx="326.9" cy="122" r="3.2" fill="#FF6B6B"/>
+<text x="334.9" y="126.5" font-size="11" fill="#FF6B6B">💡 TTT for LLMs, Reasoning &amp; RL</text>
+<rect x="535.3" y="110" width="289.1" height="24" rx="12" fill="#A8E6CF" fill-opacity="0.12"/>
+<circle cx="546.3" cy="122" r="3.2" fill="#A8E6CF"/>
+<text x="554.3" y="126.5" font-size="11" fill="#A8E6CF">🔄 Test-Time Adaptation &amp; Distribution Shift</text>
+<rect x="833.4" y="110" width="198.4" height="24" rx="12" fill="#DDA0DD" fill-opacity="0.12"/>
+<circle cx="844.4" cy="122" r="3.2" fill="#DDA0DD"/>
+<text x="852.4" y="126.5" font-size="11" fill="#DDA0DD">🎬 TTT for Vision, Video &amp; 3D</text>
+<rect x="1040.8" y="110" width="228.6" height="24" rx="12" fill="#FAD7A0" fill-opacity="0.12"/>
+<circle cx="1051.8" cy="122" r="3.2" fill="#FAD7A0"/>
+<text x="1059.8" y="126.5" font-size="11" fill="#FAD7A0">📐 Theory, Meta-Learning &amp; Systems</text>
+</g>
+</svg>

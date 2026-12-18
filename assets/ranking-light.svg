@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="76" viewBox="0 0 1200 76" role="img" aria-label="项目 star 增速榜">
+<title>项目 star 增速榜</title>
+<rect width="1200" height="76" fill="#FFFFFF"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', Roboto, sans-serif">
+<text x="24" y="30" font-size="16" font-weight="600" fill="#0F172A">项目 star 增速 Top 0</text>
+<text x="24" y="50" font-size="12" fill="#64748B">快照满 7 天后为实测增量；不足 7 天按日均速度折算（与项目雷达表格同口径）</text>
+</g>
+</svg>

@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-18T03:27:37Z",
+  "papers_total": 780,
+  "papers_in_docs": 780,
+  "papers_new_7d": 6,
+  "papers_last_30d": 47,
+  "repos_total": 0,
+  "repos_stars_total": 0,
+  "categories": {
+    "ttt-sequence": {
+      "name": "TTT Sequence Modeling & Fast Weights",
+      "papers": 43,
+      "papers_last_30d": 4,
+      "papers_new_7d": 2,
+      "rows_in_doc": 43
+    },
+    "ttt-llm": {
+      "name": "TTT for LLMs, Reasoning & RL",
+      "papers": 82,
+      "papers_last_30d": 4,
+      "papers_new_7d": 0,
+      "rows_in_doc": 82
+    },
+    "ttt-adaptation": {
+      "name": "Test-Time Adaptation & Distribution Shift",
+      "papers": 608,
+      "papers_last_30d": 33,
+      "papers_new_7d": 3,
+      "rows_in_doc": 608
+    },
+    "ttt-vision-video": {
+      "name": "TTT for Vision, Video & 3D",
+      "papers": 22,
+      "papers_last_30d": 3,
+      "papers_new_7d": 0,
+      "rows_in_doc": 22
+    },
+    "ttt-theory-systems": {
+      "name": "Theory, Meta-Learning & Systems",
+      "papers": 25,
+      "papers_last_30d": 3,
+      "papers_new_7d": 1,
+      "rows_in_doc": 25
+    }
+  }
+}
